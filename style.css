@@ -1,0 +1,105 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* बिल्कुल सिंपल, साफ और मॉडर्न लाइट बैकग्राउंड */
+    background-color: #f4f6f9;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.calculator {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 20px;
+    /* हल्की और प्रीमियम शैडो जिससे कैलकुलेटर साफ दिखे */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    /* हल्का सा फेड-इन एनिमेशन पेज लोड होते समय */
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    font-size: 28px;
+    font-weight: 400;
+    text-align: right;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 12px;
+    background-color: #f1f3f6;
+    color: #333333;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 68px);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    font-size: 20px;
+    font-weight: 500;
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: #333333;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+    /* स्मूथ क्लिक और होवर के लिए */
+    transition: all 0.1s ease;
+}
+
+/* बटन होवर: माउस ले जाने पर बहुत हल्का सा ग्रे इफ़ेक्ट */
+button:hover {
+    background-color: #f7f9fa;
+    border-color: #d1d5db;
+    transform: translateY(-1px); /* बहुत ही मामूली सा ऊपर उठेगा */
+}
+
+/* बटन एक्टिव: क्लिक करने पर नीचे दबेगा */
+button:active {
+    background-color: #edf0f5;
+    transform: translateY(0);
+}
+
+/* 'C' (Clear) बटन - सॉफ्ट रेड */
+button[onclick="clearDisplay()"] {
+    background-color: #ffeef0;
+    color: #ff4d4d;
+    border-color: #ffd1d6;
+}
+button[onclick="clearDisplay()"]:hover {
+    background-color: #ffdee2;
+    border-color: #ffb3bc;
+}
+
+/* '=' (Equal) बटन - सिंपल स्काई ब्लू */
+button[onclick="calculate()"] {
+    background-color: #4facfe;
+    color: #ffffff;
+    border: none;
+}
+button[onclick="calculate()"]:hover {
+    background-color: #0088ff;
+    box-shadow: 0 4px 10px rgba(0, 136, 255, 0.2);
+}
+
+/* ऑपरेटर्स (+, -, *, /) - क्लीन लुक */
+button[onclick^="appendValue('/')"],
+button[onclick^="appendValue('*')"],
+button[onclick^="appendValue('-')"],
+button[onclick^="appendValue('+')"] {
+    background-color: #f9f9f9;
+    color: #4facfe;
+}
